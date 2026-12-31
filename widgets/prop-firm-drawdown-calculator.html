@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prop firm drawdown calculator</title>
+<link rel="stylesheet" href="widget.css">
+<script>var q=new URLSearchParams(location.search),t=q.get('theme');if(t==='dark'||t==='light')document.documentElement.dataset.t=t;</script>
+</head>
+<body>
+<div class="w">
+<h1>What can I still lose today?</h1><div class="row"><div><label for="z">Account size ($)</label><input id="z" type="number" inputmode="decimal" value="100000" step="1000" min="0"/></div><div><label for="e">Equity now ($)</label><input id="e" type="number" inputmode="decimal" value="100400" step="100" min="0"/></div></div>
+<div class="row"><div><label for="sd">Balance at start of day ($)</label><input id="sd" type="number" inputmode="decimal" value="101200" step="100" min="0"/></div><div><label for="dl">Daily loss limit (%)</label><input id="dl" type="number" inputmode="decimal" value="5" step="0.5" min="0"/></div></div>
+<div class="row"><div><label for="ml">Total loss limit (%)</label><input id="ml" type="number" inputmode="decimal" value="10" step="0.5" min="0"/></div><div><label for="rk">Risk per trade (%)</label><input id="rk" type="number" inputmode="decimal" value="0.5" step="0.25" min="0.05"/></div></div><div class="out" aria-live="polite"><div>Room left today</div><div class="big" id="o"></div><div class="muted" id="m"></div></div>
+<a class="pb" href="https://foldforge.app/prop-firm-drawdown-calculator?utm_source=github&amp;utm_medium=widget&amp;utm_campaign=prop_firm_drawdown_calculator" target="_blank" rel="noopener">Widget by <b>FoldForge</b></a>
+</div>
+<script>
+var $=function(i){return document.getElementById(i)},v=function(i){return +$(i).value||0},money=function(n){return (n<0?'-$':'$')+Math.abs(n).toLocaleString(undefined,Math.abs(n)<1000&&Math.round(n*100)%100?{minimumFractionDigits:2,maximumFractionDigits:2}:{maximumFractionDigits:0})};
+function f(){var z=v('z'),day=v('sd')-z*v('dl')/100,tot=z-z*v('ml')/100,room=Math.max(0,Math.min(v('e')-day,v('e')-tot)),per=z*v('rk')/100,n=per>0?Math.floor(room/per+1e-9):0;
+$('o').textContent=money(room);
+$('m').textContent='The account is gone below '+money(Math.max(day,tot))+'. That is '+n+' full losses from here. For fixed limits; check how your firm counts its own.';}
+["z","e","sd","dl","ml","rk"].forEach(function(i){$(i).addEventListener('input',f)});f();
+</script>
+</body>
+</html>

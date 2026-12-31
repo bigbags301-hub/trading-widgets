@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gold profit calculator</title>
+<link rel="stylesheet" href="widget.css">
+<script>var q=new URLSearchParams(location.search),t=q.get('theme');if(t==='dark'||t==='light')document.documentElement.dataset.t=t;</script>
+</head>
+<body>
+<div class="w">
+<h1>Gold (XAUUSD) profit or loss</h1><div class="row"><div><label for="a">Entry price ($)</label><input id="a" type="number" inputmode="decimal" value="4300" step="1" min="0"/></div><div><label for="x">Exit price ($)</label><input id="x" type="number" inputmode="decimal" value="4320" step="1" min="0"/></div></div>
+<div class="row"><div><label for="l">Lots</label><input id="l" type="number" inputmode="decimal" value="0.1" step="0.01" min="0.01"/></div><div><label for="s">Direction</label><select id="s"><option value="1">Buy</option><option value="-1">Sell</option></select></div></div><div class="out" aria-live="polite"><div>Result</div><div class="big" id="o"></div><div class="muted" id="m"></div></div>
+<a class="pb" href="https://foldforge.app/gold-profit-calculator?utm_source=github&amp;utm_medium=widget&amp;utm_campaign=gold_profit_calculator" target="_blank" rel="noopener">Widget by <b>FoldForge</b></a>
+</div>
+<script>
+var $=function(i){return document.getElementById(i)},v=function(i){return +$(i).value||0},money=function(n){return (n<0?'-$':'$')+Math.abs(n).toLocaleString(undefined,Math.abs(n)<1000&&Math.round(n*100)%100?{minimumFractionDigits:2,maximumFractionDigits:2}:{maximumFractionDigits:0})};
+function f(){var mv=(v('x')-v('a'))*v('s'),p=mv*v('l')*100;
+$('o').textContent=(p>0?'+':'')+money(p);
+$('m').textContent='Gold moves '+money(Math.abs(mv))+' '+(mv>=0?'your way':'against you')+', '+Math.round(Math.abs(mv)*10)+' pips. Each $1 is worth '+money(v('l')*100)+'. Before spread, commission and swap.';}
+["a","x","l","s"].forEach(function(i){$(i).addEventListener('input',f)});f();
+</script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gold market hours</title>
+<link rel="stylesheet" href="widget.css">
+<script src="gold-hours.js"></script>
+</head>
+<body>
+<div class="w">
+<h1 id="h"></h1>
+<div class="out" id="box"><div class="st"><span class="dot"></span><span id="s"></span></div><div class="muted" id="c"></div><div class="big" id="o"></div><div class="muted" id="m"></div></div>
+<a class="pb" href="https://foldforge.app/gold-market-hours?utm_source=github&amp;utm_medium=widget&amp;utm_campaign=gold_market_hours" target="_blank" rel="noopener">Widget by <b>FoldForge</b></a>
+</div>
+<script>
+// ?lang=es picks the language, ?theme=dark or light picks the look
+var TEXT = {
+  en: ["Gold (XAUUSD) market hours", "Gold is open", "Gold is closed", "Opens in", "Closes or pauses in", "Your time", "en"],
+  es: ["Horario del mercado del oro (XAUUSD)", "El oro está abierto", "El oro está cerrado", "Abre en", "Cierra o hace pausa en", "Tu hora", "es"],
+  pt: ["Horário do mercado de ouro (XAUUSD)", "O ouro está aberto", "O ouro está fechado", "Abre em", "Fecha ou faz pausa em", "Seu horário", "pt-BR"],
+  fr: ["Horaires du marché de l'or (XAUUSD)", "L'or est ouvert", "L'or est fermé", "Ouvre dans", "Ferme ou fait une pause dans", "Votre heure", "fr"],
+  id: ["Jam Buka Pasar Emas (XAUUSD)", "Pasar emas buka", "Pasar emas tutup", "Buka dalam", "Tutup atau jeda dalam", "Waktu Anda", "id"],
+  vi: ["Giờ giao dịch vàng (XAUUSD)", "Thị trường vàng đang mở", "Thị trường vàng đang đóng", "Mở sau", "Đóng hoặc nghỉ sau", "Giờ của bạn", "vi"],
+  tr: ["Ons Altın (XAUUSD) Piyasa Saatleri", "Altın piyasası açık", "Altın piyasası kapalı", "Açılışa kalan", "Kapanışa veya araya kalan", "Sizin saatiniz", "tr"],
+  ar: ["أوقات تداول الذهب (XAUUSD)", "سوق الذهب مفتوح", "سوق الذهب مغلق", "يفتح بعد", "يغلق أو يتوقف بعد", "توقيتك", "ar-u-nu-latn"]
+};
+var q = new URLSearchParams(location.search), lang = TEXT[q.get("lang")] ? q.get("lang") : "en", T = TEXT[lang], root = document.documentElement, state;
+root.lang = lang; if (lang === "ar") root.dir = "rtl"; if (/^(dark|light)$/.test(q.get("theme"))) root.dataset.t = q.get("theme");
+function $(id) { return document.getElementById(id); }
+function two(n) { return (n < 10 ? "0" : "") + n; }
+function tick() {
+  if (!state || Date.now() >= state.next) state = goldHours();
+  var s = Math.max(0, Math.round((state.next - Date.now()) / 1000)), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+  $("h").textContent = T[0]; $("box").className = state.open ? "out on" : "out";
+  $("s").textContent = state.open ? T[1] : T[2]; $("c").textContent = state.open ? T[4] : T[3];
+  $("o").textContent = (d ? d + " d " : "") + h + ":" + two(m) + ":" + two(s % 60);
+  $("m").textContent = T[5] + ": " + state.next.toLocaleString(T[6], { weekday: "short", hour: "2-digit", minute: "2-digit" });
+}
+tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>

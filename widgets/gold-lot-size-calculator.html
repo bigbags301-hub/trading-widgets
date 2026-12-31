@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gold lot size calculator</title>
+<link rel="stylesheet" href="widget.css">
+<script>var q=new URLSearchParams(location.search),t=q.get('theme');if(t==='dark'||t==='light')document.documentElement.dataset.t=t;</script>
+</head>
+<body>
+<div class="w">
+<h1>Gold (XAUUSD) lot size</h1><div class="row"><div><label for="b">Account balance ($)</label><input id="b" type="number" inputmode="decimal" value="1000" step="50" min="0"/></div><div><label for="r">Risk per trade (%)</label><input id="r" type="number" inputmode="decimal" value="1" step="0.25" min="0.05"/></div></div>
+<div class="row"><div><label for="s">Stop loss distance</label><input id="s" type="number" inputmode="decimal" value="10" step="0.5" min="0.01"/></div><div><label for="u">Stop unit</label><select id="u"><option value="1">$ of gold price</option><option value="0.1">pips (0.10)</option><option value="0.01">points (0.01)</option></select></div></div><div class="out" aria-live="polite"><div>Position size</div><div class="big" id="o"></div><div class="muted" id="m"></div></div>
+<a class="pb" href="https://foldforge.app/gold-lot-size-calculator?utm_source=github&amp;utm_medium=widget&amp;utm_campaign=gold_lot_size_calculator" target="_blank" rel="noopener">Widget by <b>FoldForge</b></a>
+</div>
+<script>
+var $=function(i){return document.getElementById(i)},v=function(i){return +$(i).value||0},money=function(n){return (n<0?'-$':'$')+Math.abs(n).toLocaleString(undefined,Math.abs(n)<1000&&Math.round(n*100)%100?{minimumFractionDigits:2,maximumFractionDigits:2}:{maximumFractionDigits:0})};
+function f(){var d=v('s')*v('u'),risk=v('b')*v('r')/100,lots=d>0?Math.floor(risk/(d*100)*100+1e-9)/100:0,use=Math.max(lots,0.01);
+$('o').textContent=use.toFixed(2)+' lots';
+$('m').textContent='Risk '+money(risk)+(lots<0.01?'. That is less than the smallest lot allows: 0.01 lot risks '+money(d):'. '+money(use*100)+' for each $1 move')+'. 1 lot is 100 oz.';}
+["b","r","s","u"].forEach(function(i){$(i).addEventListener('input',f)});f();
+</script>
+</body>
+</html>

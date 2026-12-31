@@ -1,0 +1,11 @@
+/* FoldForge widgets: colours for dark and light, one card, a two-column form */
+:root{--bg:#0b0b0d;--fg:#ececec;--card:#141417;--line:#2a2a2e;--mut:#a3a3a3;--gold:#d4af37}
+@media (prefers-color-scheme:light){:root:not([data-t=dark]){--bg:#fff;--fg:#15151a;--card:#f7f7f8;--line:#dcdce0;--mut:#5f5f68;--gold:#8a6410}}:root[data-t=light]{--bg:#fff;--fg:#15151a;--card:#f7f7f8;--line:#dcdce0;--mut:#5f5f68;--gold:#8a6410}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+.w{max-width:520px;margin:0 auto;padding:16px}h1{font-size:17px;margin:0 0 12px;color:var(--gold)}label{display:block;font-size:12px;color:var(--mut);margin:10px 0 4px}
+input,select{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);font-size:16px}
+input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.out{margin-top:14px;padding:14px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.big{font-size:26px;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}.muted{font-size:12px;color:var(--mut);margin-top:6px;line-height:1.45}
+.pb{display:block;margin-top:12px;font-size:12px;color:var(--mut);text-decoration:none}.pb b{color:var(--gold)}
+.st{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700}.dot{width:12px;height:12px;border-radius:50%;background:#e5484d;flex:none}.on .dot{background:#30a46c}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compounding calculator</title>
+<link rel="stylesheet" href="widget.css">
+<script>var q=new URLSearchParams(location.search),t=q.get('theme');if(t==='dark'||t==='light')document.documentElement.dataset.t=t;</script>
+</head>
+<body>
+<div class="w">
+<h1>Compounding calculator</h1><div class="row"><div><label for="b">Starting balance ($)</label><input id="b" type="number" inputmode="decimal" value="1000" step="100" min="0"/></div><div><label for="g">Gain per month (%)</label><input id="g" type="number" inputmode="decimal" value="3" step="0.5" min="-100"/></div></div>
+<div class="row"><div><label for="n">Months</label><input id="n" type="number" inputmode="decimal" value="24" step="1" min="1"/></div><div><label for="d">Added each month ($)</label><input id="d" type="number" inputmode="decimal" value="100" step="25" min="0"/></div></div><div class="out" aria-live="polite"><div>Balance at the end</div><div class="big" id="o"></div><div class="muted" id="m"></div></div>
+<a class="pb" href="https://foldforge.app/forex-compounding-calculator?utm_source=github&amp;utm_medium=widget&amp;utm_campaign=forex_compounding_calculator" target="_blank" rel="noopener">Widget by <b>FoldForge</b></a>
+</div>
+<script>
+var $=function(i){return document.getElementById(i)},v=function(i){return +$(i).value||0},money=function(n){return (n<0?'-$':'$')+Math.abs(n).toLocaleString(undefined,Math.abs(n)<1000&&Math.round(n*100)%100?{minimumFractionDigits:2,maximumFractionDigits:2}:{maximumFractionDigits:0})};
+function f(){var n=Math.max(1,Math.min(600,Math.round(v('n')))),b=v('b'),put=b;for(var i=0;i<n;i++){b+=b*v('g')/100+v('d');put+=v('d')}
+$('o').textContent=money(b);
+$('m').textContent='You put in '+money(put)+'. One month of -20% at the end would take '+money(b*0.2)+' of it. Nobody earns the same gain every month, so read this as a best case.';}
+["b","g","n","d"].forEach(function(i){$(i).addEventListener('input',f)});f();
+</script>
+</body>
+</html>
